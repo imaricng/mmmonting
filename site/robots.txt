@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /posalji-upit.php
+
+Sitemap: https://mm-monting.hr/sitemap.xml

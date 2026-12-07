@@ -1,0 +1,9 @@
+.env
+backup-server/
+__pycache__/
+
+# izvorne fotografije i backupovi dema (ne idu na hosting ni u git)
+materijali/
+
+# radna mapa alata za dizajn (Hallmark)
+.hallmark/
