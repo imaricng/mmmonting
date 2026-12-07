@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -rf site/* $DEPLOYPATH
+    - /bin/cp -f site/.htaccess $DEPLOYPATH
