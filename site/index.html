@@ -301,10 +301,27 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
 .ref-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;font-weight:700;color:var(--ink)}
 .ref-meta span{color:var(--muted);font-weight:600}
 
-/* aktualno s gradilišta */
-.ref-feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);background:#fff;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 28px -18px rgba(17,19,23,.34);margin-bottom:22px}
+/* karusel izvedenih radova i lightbox */
+.refs-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-bottom:18px}
+.ref-ctrl{display:inline-flex;align-items:center;gap:10px}
+.ref-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:2px solid var(--ink);border-radius:var(--radius-btn);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .15s var(--ease)}
+.ref-nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ref-nav-btn:hover{background:var(--accent);color:var(--on-accent)}
+.ref-nav-btn:active{transform:scale(.95)}
+.ref-count{min-width:56px;text-align:center;font:800 .95rem/1 var(--font-head);letter-spacing:.04em;color:var(--ink)}
+.ref-dots{display:flex;align-items:center;gap:8px}
+.ref-dot{width:11px;height:11px;padding:0;border:2px solid var(--ink);border-radius:2px;background:#fff;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.ref-dot.on{background:var(--accent);transform:scale(1.18)}
+.ref-feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);background:#fff;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 28px -18px rgba(17,19,23,.34);margin-bottom:20px}
 .ref-feat-media{display:flex;flex-direction:column;border-right:2px solid var(--ink);background:var(--bg)}
 .ref-feat-main{border-radius:0;min-height:0;aspect-ratio:4/3;border-bottom:2px solid var(--ink)}
+.ref-feat-media.single .ref-feat-main{border-bottom:0;height:100%}
+.rf-zoom-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.rf-zoom-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.rf-zoom-btn:hover img{transform:scale(1.03)}
+.rf-zoom-pill{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:.45em .8em;border-radius:99px;background:rgba(17,19,23,.72);color:#fff;font:700 .78rem/1 var(--font-body);letter-spacing:.03em;backdrop-filter:blur(4px);transition:background-color .15s ease,color .15s ease}
+.rf-zoom-pill svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rf-zoom-btn:hover .rf-zoom-pill{background:var(--accent);color:var(--on-accent)}
 .ref-feat-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;background:#fff}
 .rf-th{position:relative;padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#d8dde6;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
 .rf-th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -316,9 +333,36 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
 .ref-feat-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:7px;font-size:.93rem;font-weight:600;color:var(--ink)}
 .ref-feat-list li{display:flex;align-items:center;gap:9px}
 .ref-feat-list li::before{content:"";width:7px;height:7px;background:var(--accent);border:1.5px solid var(--ink);border-radius:1px;flex:none}
+.refs-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.refs-foot p{margin:0;font-size:.92rem;color:var(--muted)}
 @media (max-width:980px){
   .ref-feat{grid-template-columns:minmax(0,1fr)}
   .ref-feat-media{border-right:0;border-bottom:2px solid var(--ink)}
+}
+
+/* lightbox popup */
+.lb{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden}
+.lb::backdrop{background:rgba(12,14,18,.92);backdrop-filter:blur(4px)}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+.lb-cnt{font:800 .92rem/1 var(--font-head);letter-spacing:.08em;color:#f0bd35;background:rgba(255,255,255,.08);padding:.5em .9em;border-radius:99px}
+.lb-x{display:grid;place-items:center;width:46px;height:46px;padding:0;border:2px solid rgba(255,255,255,.35);border-radius:4px;background:rgba(17,19,23,.75);color:#fff;font:700 28px/1 system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.lb-x:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lb-mid{position:relative;display:grid;place-items:center;min-height:0;padding:0 72px}
+.lb-img{max-width:100%;max-height:calc(100vh - 160px);width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.65);user-select:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:50px;height:50px;padding:0;border:2px solid rgba(255,255,255,.35);border-radius:4px;background:rgba(17,19,23,.75);color:#fff;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.lb-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lb-nav:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lb-prev{left:16px}
+.lb-next{right:16px}
+.lb-bot{padding:14px 20px 20px;text-align:center}
+.lb-cap{margin:0 auto;max-width:60ch;font-size:.94rem;color:rgba(255,255,255,.88);line-height:1.45}
+@media (max-width:680px){
+  .lb-mid{padding:0 12px}
+  .lb-nav{width:42px;height:42px;top:auto;bottom:14px;transform:none}
+  .lb-prev{left:12px}
+  .lb-next{right:12px}
+  .lb-img{max-height:calc(100vh - 200px)}
 }
 .site-gal{margin-top:clamp(40px,5vw,60px);padding-top:clamp(32px,4vw,44px);border-top:2px solid var(--ink)}
 .site-gal-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
@@ -801,166 +845,54 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
         <span class="eyebrow">Reference</span>
         <h2>Naši izvedeni radovi</h2>
       </div>
-      <p>Provjerene fotografije naših izvedenih projekata i radova na terenu uz lokaciju i opis izvedenog.</p>
+      <p>Pregledajte naše izvedene projekte koristeći strelice. Klikom na fotografiju otvara se uvećani prikaz svih slika odabranog projekta.</p>
     </div>
 
-    <article class="ref-feat rv" id="ref-kuca">
-      <div class="ref-feat-media">
+    <div class="refs-bar">
+      <div class="ref-ctrl" role="group" aria-label="Listanje izvedenih radova">
+        <button type="button" class="ref-nav-btn" id="ref-prev" aria-label="Prethodni projekt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="ref-count" id="ref-count" aria-live="polite">1 / 6</span>
+        <button type="button" class="ref-nav-btn" id="ref-next" aria-label="Sljedeći projekt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="ref-dots" id="ref-dots" role="tablist" aria-label="Odabir projekta"></div>
+    </div>
+
+    <article class="ref-feat rv" id="ref-stage" aria-live="polite">
+      <div class="ref-feat-media" id="rf-media">
         <figure class="photo has-img ref-feat-main">
-          <img class="rf-main" id="rf-main-img" src="assets/radovi/kuca-1.webp" alt="Obiteljska kuća – prednje pročelje s ventiliranom fasadom u drvenom dekoru i sivim pločama" loading="lazy" decoding="async">
+          <button type="button" class="rf-zoom-btn" id="rf-zoom" aria-label="Otvori fotografiju u punoj veličini">
+            <img class="rf-main" id="rf-main-img" src="assets/radovi/kuca-1.webp" alt="Obiteljska kuća – prednje pročelje s ventiliranom fasadom u drvenom dekoru i sivim pločama" loading="lazy" decoding="async">
+            <span class="rf-zoom-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+              Povećaj
+            </span>
+          </button>
         </figure>
-        <div class="ref-feat-thumbs" role="group" aria-label="Odaberite fotografiju projekta obiteljske kuće">
-          <button type="button" class="rf-th on" data-src="assets/radovi/kuca-1.webp" data-alt="Obiteljska kuća – prednje pročelje s ventiliranom fasadom u drvenom dekoru i sivim pločama" aria-label="Fotografija 1: prednje pročelje">
-            <img src="assets/radovi/kuca-1.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/kuca-2.webp" data-alt="Obiteljska kuća – dvorišni dio i terasa s ventiliranom fasadom i ostakljenim stijenama" aria-label="Fotografija 2: dvorišna terasa i ostakljenje">
-            <img src="assets/radovi/kuca-2.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/kuca-3.webp" data-alt="Obiteljska kuća – bočno pročelje, spoj ventilirane fasade i kontaktne fasade" aria-label="Fotografija 3: bočno pročelje">
-            <img src="assets/radovi/kuca-3.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/kuca-4.webp" data-alt="Obiteljska kuća – detalj završne montaže ventilirane fasade i obrade špaleta" aria-label="Fotografija 4: detalj montaže i špaleta">
-            <img src="assets/radovi/kuca-4.webp" alt="" loading="lazy" decoding="async">
-          </button>
-        </div>
+        <div class="ref-feat-thumbs" id="rf-thumbs" role="group" aria-label="Fotografije odabranog projekta"></div>
       </div>
       <div class="ref-feat-body">
-        <span class="ref-scope">Obiteljska kuća · Izvedeni projekt</span>
-        <h3>Ventilirana fasada u drvenom dekoru i završna obrada pročelja</h3>
-        <p>Kompletna montaža ventilirane fasade na modernoj obiteljskoj kući u kombinaciji ploča drvenog dekora i sive obloge, s precizno izvedenim spojevima oko prozora, vanjskih žaluzina i ostakljenih stijena terase.</p>
-        <ul class="ref-feat-list">
+        <span class="ref-scope" id="rf-scope">Obiteljska kuća · Izvedeni projekt</span>
+        <h3 id="rf-title">Ventilirana fasada u drvenom dekoru i završna obrada pročelja</h3>
+        <p id="rf-desc">Kompletna montaža ventilirane fasade na modernoj obiteljskoj kući u kombinaciji ploča drvenog dekora i sive obloge, s precizno izvedenim spojevima oko prozora, vanjskih žaluzina i ostakljenih stijena terase.</p>
+        <ul class="ref-feat-list" id="rf-list">
           <li>Aluminijska potkonstrukcija i toplinska izolacija</li>
           <li>Fasadna obloga u drvenom dekoru i sivom tonu</li>
           <li>Obrada špaleta, rubova, uglova i podgleda terase</li>
         </ul>
-        <p class="ref-meta">Izveo MM Monting: <span>kompletna montaža ventilirane fasade i završnih detalja</span></p>
+        <p class="ref-meta">Izveo MM Monting: <span id="rf-meta">kompletna montaža ventilirane fasade i završnih detalja</span></p>
       </div>
     </article>
 
-    <article class="ref-feat rv" id="ref-stolarija">
-      <div class="ref-feat-media">
-        <figure class="photo has-img ref-feat-main">
-          <img class="rf-main" src="assets/radovi/stolarija-1.webp" alt="Ostakljene stijene i kutno staklo na suvremenom paviljonu" loading="lazy" decoding="async">
-        </figure>
-        <div class="ref-feat-thumbs" role="group" aria-label="Odaberite fotografiju projekta ugradnje stolarije">
-          <button type="button" class="rf-th on" data-src="assets/radovi/stolarija-1.webp" data-alt="Ostakljene stijene i kutno staklo na suvremenom paviljonu" aria-label="Fotografija 1: vanjski kut ostakljene stijene">
-            <img src="assets/radovi/stolarija-1.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/stolarija-2.webp" data-alt="Unutarnji pogled na ostakljenu stijenu i dvokrilna vrata s antipanik bravom" aria-label="Fotografija 2: unutarnji pogled i dvokrilna vrata">
-            <img src="assets/radovi/stolarija-2.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/stolarija-3.webp" data-alt="Detalj strukturalnog staklenog kuta i spojeva stolarije" aria-label="Fotografija 3: detalj kutnog spoja stakla">
-            <img src="assets/radovi/stolarija-3.webp" alt="" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="rf-th" data-src="assets/radovi/stolarija-4.webp" data-alt="Dvokrilna ulazna vrata s nadsvjetlom u drvenom dekoru" aria-label="Fotografija 4: dvokrilna ulazna vrata s nadsvjetlom">
-            <img src="assets/radovi/stolarija-4.webp" alt="" loading="lazy" decoding="async">
-          </button>
-        </div>
-      </div>
-      <div class="ref-feat-body">
-        <span class="ref-scope">Stolarija i ostakljenje · Izvedeni projekt</span>
-        <h3>Ugradnja velikih ostakljenih stijena, kutnih stakala i ulaznih vrata</h3>
-        <p>Montaža kontinuiranih ostakljenih stijena pune visine s kutnim staklenim spojevima te ugradnja dvokrilnih ulaznih vrata s nadsvjetlima i antipanik okovom, uz precizno brtvljenje i završno podešavanje.</p>
-        <ul class="ref-feat-list">
-          <li>Ostakljene stijene velikih formata pune visine</li>
-          <li>Strukturalni kutni spojevi stakla i brtvljenje</li>
-          <li>Dvokrilna ulazna vrata s nadsvjetlom i antipanik okovom</li>
-        </ul>
-        <p class="ref-meta">Izveo MM Monting: <span>kompletna montaža stolarije, ugradnja stakala i podešavanje</span></p>
-      </div>
-    </article>
-
-    <div class="site-gal-grid rv">
-      <article class="sg-item">
-        <figure class="photo has-img">
-          <img src="assets/radovi/gradiliste-zagreb-1.webp" alt="Montaža aluminijske potkonstrukcije podgleda i staklene fasade u Zagrebu" loading="lazy" decoding="async">
-        </figure>
-        <div class="sg-cap">
-          <span class="ref-scope">Zagreb</span>
-          <strong>Podgled i staklena fasada</strong>
-          <span>Izvedeno: montaža aluminijske potkonstrukcije podgleda, obloge i fasadnog ostakljenja.</span>
-        </div>
-      </article>
-      <article class="sg-item">
-        <figure class="photo has-img">
-          <img src="assets/radovi/gradiliste-zagreb-2.webp" alt="Ugradnja Etalbond aluminijskih kaseta i ostakljenja na objektu u Zagrebu" loading="lazy" decoding="async">
-        </figure>
-        <div class="sg-cap">
-          <span class="ref-scope">Zagreb</span>
-          <strong>Etalbond kasete i fasadna stijena</strong>
-          <span>Izvedeno: ugradnja aluminijskih Etalbond kaseta nadstrešnice i ostakljene fasadne stijene.</span>
-        </div>
-      </article>
-      <article class="sg-item">
-        <figure class="photo has-img">
-          <img src="assets/radovi/gradiliste-krizevci.webp" alt="Ugradnja dvokrilnih aluminijskih vrata na objektu u Đurđicu kod Križevaca" loading="lazy" decoding="async">
-        </figure>
-        <div class="sg-cap">
-          <span class="ref-scope">Đurđic · Križevci</span>
-          <strong>Aluminijska dvokrilna vrata</strong>
-          <span>Izvedeno: ugradnja tehničkih dvokrilnih aluminijskih vrata i završno podešavanje okova.</span>
-        </div>
-      </article>
+    <div class="refs-foot">
+      <p>Prikazan je najnoviji rad. Strelice iznad otvaraju prethodne izvedene projekte.</p>
+      <a class="btn btn-dark" href="https://www.facebook.com/p/MM-Monting-ventilirane-fasade-61582380695825/" target="_blank" rel="noopener">Više radova na Facebooku <span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
     </div>
 
-    <div class="site-gal rv">
-      <div class="site-gal-h">
-        <div>
-          <h3>Ogledni primjeri sustava koje izvodimo</h3>
-          <p>Vizualni prikaz tipova fasadnih i stolarskih sustava u našoj ponudi (ogledne slike sustava, nisu pojedinačne reference).</p>
-        </div>
-        <a class="btn btn-dark" href="https://www.facebook.com/p/MM-Monting-ventilirane-fasade-61582380695825/" target="_blank" rel="noopener">Više radova na Facebooku <span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-      </div>
-      <div class="refs-grid">
-        <article class="ref-card wide">
-          <figure class="photo has-img">
-            <img src="assets/radovi/ref-ventilirana.webp" alt="Ogledni prikaz ventilirane fasade od vlaknocementnih i HPL ploča" loading="lazy" decoding="async">
-          </figure>
-          <div class="ref-body">
-            <span class="ref-scope">Ogledni prikaz sustava</span>
-            <h3>Ventilirana fasada (vlaknocement, HPL, keramika, alu kasete i mreža)</h3>
-            <p>Montaža aluminijske potkonstrukcije, toplinske izolacije te završne obloge s preciznom obradom špaleta, rubova i spojeva.</p>
-            <p class="ref-meta">Opseg montaže: <span>potkonstrukcija, izolacija, obloga i završni detalji</span></p>
-          </div>
-        </article>
-
-        <article class="ref-card">
-          <figure class="photo has-img">
-            <img src="assets/radovi/ref-staklena.webp" alt="Ogledni prikaz kontinuirane i strukturalne staklene fasade" loading="lazy" decoding="async">
-          </figure>
-          <div class="ref-body">
-            <span class="ref-scope">Ogledni prikaz sustava</span>
-            <h3>Kontinuirana i strukturalna staklena fasada</h3>
-            <p>Montaža aluminijske fasadne konstrukcije i ugradnja velikih staklenih polja uz brtvljenje spojeva prema projektu.</p>
-            <p class="ref-meta">Opseg montaže: <span>alu konstrukcija i ugradnja stakala</span></p>
-          </div>
-        </article>
-
-        <article class="ref-card">
-          <figure class="photo has-img">
-            <img src="assets/radovi/ref-stolarija-ograde.webp" alt="Ogledni prikaz aluminijskih HST stijena i staklenih ograda" loading="lazy" decoding="async">
-          </figure>
-          <div class="ref-body">
-            <span class="ref-scope">Ogledni prikaz sustava</span>
-            <h3>HST podizno-klizne stijene i staklene ograde</h3>
-            <p>Ugradnja aluminijskih stijena uz RAL montažu s brtvljenjem spojeva te montaža staklenih ograda za balkone, terase i stubišta.</p>
-            <p class="ref-meta">Opseg montaže: <span>RAL montaža stolarije i staklenih ograda</span></p>
-          </div>
-        </article>
-
-        <article class="ref-card">
-          <figure class="photo has-img">
-            <img src="assets/radovi/ref-etics-rolete.webp" alt="Ogledni prikaz kontaktne ETICS fasade i vanjskih roleta" loading="lazy" decoding="async">
-          </figure>
-          <div class="ref-body">
-            <span class="ref-scope">Ogledni prikaz sustava</span>
-            <h3>Kontaktna fasada (ETICS) i vanjska sjenila</h3>
-            <p>Izvedba fasadnog toplinsko-izolacijskog sustava (ETICS) prema projektu uz ugradnju stolarije, vanjskih roleta, komarnika i grilja.</p>
-            <p class="ref-meta">Opseg montaže: <span>ETICS sustav, stolarija i vanjske rolete</span></p>
-          </div>
-        </article>
-      </div>
-    </div>
+    <!-- OGLEDNI PRIMJERI SUSTAVA (privremeno skriveno po zahtjevu klijenta – po potrebi vratiti) -->
   </div>
 </section>
 
@@ -1418,16 +1350,196 @@ d.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
     <p>U svakom trenutku možete zatražiti pristup svojim osobnim podacima, ispravak, brisanje ili ograničenje obrade slanjem zahtjeva na <a href="mailto:info@mm-monting.hr">info@mm-monting.hr</a>, kao i podnijeti prigovor Agenciji za zaštitu osobnih podataka (AZOP).</p>
   </div>
 </dialog>
+<dialog class="lb" id="ref-lightbox" aria-label="Pregled fotografija projekta">
+  <div class="lb-top">
+    <span class="lb-cnt" id="lb-cnt">1 / 4</span>
+    <button type="button" class="lb-x" id="lb-close" aria-label="Zatvori pregled">×</button>
+  </div>
+  <div class="lb-mid" id="lb-mid">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Prethodna fotografija">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Sljedeća fotografija">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="lb-bot">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</dialog>
+
 <script>
 (function(){var d=document,dlg=d.getElementById("politika-privatnosti"),cl=d.getElementById("priv-close");
-[].slice.call(d.querySelectorAll(".ref-feat")).forEach(function(card){
-  var mainImg=card.querySelector(".rf-main"),ths=[].slice.call(card.querySelectorAll(".rf-th"));
-  if(!mainImg||!ths.length)return;
-  ths.forEach(function(b){b.addEventListener("click",function(){
-    mainImg.src=b.getAttribute("data-src");mainImg.alt=b.getAttribute("data-alt")||"";
-    ths.forEach(function(x){x.classList.toggle("on",x===b)})
-  })});
-});
+
+/* Lista izvedenih radova – novi projekt uvijek dodati na 1. mjesto */
+var PROJEKTI=[
+  {
+    scope:"Zagreb · Moderna urbana vila",
+    title:"Ventilirana fasada od ploča velikog formata i aluminijska stolarija",
+    desc:"Izvedba ventilirane fasade od svijetlosivih ploča velikog formata na uličnom i bočnom pročelju te atici terase, u kombinaciji s aluminijskom stolarijom, kliznim stijenama i završnom obradom detalja.",
+    list:["Ventilirana fasada od ploča velikog formata","Oblaganje atike, rubova i špaleta prozora","Ugradnja tamne aluminijske stolarije i kliznih stijena"],
+    meta:"montaža ventilirane fasade, obrada atike i ugradnja stolarije",
+    photos:[
+      {src:"assets/radovi/vila-1.webp",alt:"Moderna urbana vila – ulično pročelje s ventiliranom fasadom od svijetlosivih ploča i aluminijskim prozorima"},
+      {src:"assets/radovi/vila-2.webp",alt:"Pogled iz zraka na spoj ventilirane fasade, kamenog pročelja i terase"},
+      {src:"assets/radovi/vila-3.webp",alt:"Dvorišno pročelje s velikim aluminijskim kliznim stijenama i terasama"},
+      {src:"assets/radovi/vila-4.webp",alt:"Konzolna terasa i završna obrada pročelja urbane vile u Zagrebu"}
+    ]
+  },
+  {
+    scope:"Obiteljska kuća · Izvedeni projekt",
+    title:"Ventilirana fasada u drvenom dekoru i završna obrada pročelja",
+    desc:"Kompletna montaža ventilirane fasade na modernoj obiteljskoj kući u kombinaciji ploča drvenog dekora i sive obloge, s precizno izvedenim spojevima oko prozora, vanjskih žaluzina i ostakljenih stijena terase.",
+    list:["Aluminijska potkonstrukcija i toplinska izolacija","Fasadna obloga u drvenom dekoru i sivom tonu","Obrada špaleta, rubova, uglova i podgleda terase"],
+    meta:"kompletna montaža ventilirane fasade i završnih detalja",
+    photos:[
+      {src:"assets/radovi/kuca-1.webp",alt:"Obiteljska kuća – prednje pročelje s ventiliranom fasadom u drvenom dekoru i sivim pločama"},
+      {src:"assets/radovi/kuca-2.webp",alt:"Obiteljska kuća – dvorišni dio i terasa s ventiliranom fasadom i ostakljenim stijenama"},
+      {src:"assets/radovi/kuca-3.webp",alt:"Obiteljska kuća – bočno pročelje, spoj ventilirane fasade i kontaktne fasade"},
+      {src:"assets/radovi/kuca-4.webp",alt:"Obiteljska kuća – detalj završne montaže ventilirane fasade i obrade špaleta"}
+    ]
+  },
+  {
+    scope:"Stolarija i ostakljenje · Izvedeni projekt",
+    title:"Ugradnja velikih ostakljenih stijena, kutnih stakala i ulaznih vrata",
+    desc:"Montaža kontinuiranih ostakljenih stijena pune visine s kutnim staklenim spojevima te ugradnja dvokrilnih ulaznih vrata s nadsvjetlima i antipanik okovom, uz precizno brtvljenje i završno podešavanje.",
+    list:["Ostakljene stijene velikih formata pune visine","Strukturalni kutni spojevi stakla i brtvljenje","Dvokrilna ulazna vrata s nadsvjetlom i antipanik okovom"],
+    meta:"kompletna montaža stolarije, ugradnja stakala i podešavanje",
+    photos:[
+      {src:"assets/radovi/stolarija-1.webp",alt:"Ostakljene stijene i kutno staklo na suvremenom paviljonu"},
+      {src:"assets/radovi/stolarija-2.webp",alt:"Unutarnji pogled na ostakljenu stijenu i dvokrilna vrata s antipanik bravom"},
+      {src:"assets/radovi/stolarija-3.webp",alt:"Detalj strukturalnog staklenog kuta i spojeva stolarije"},
+      {src:"assets/radovi/stolarija-4.webp",alt:"Dvokrilna ulazna vrata s nadsvjetlom u drvenom dekoru"}
+    ]
+  },
+  {
+    scope:"Zagreb · Izvedeni radovi",
+    title:"Podgled i staklena fasada",
+    desc:"Montaža aluminijske potkonstrukcije podgleda, završne obloge i fasadnog ostakljenja na objektu u Zagrebu.",
+    list:["Aluminijska potkonstrukcija podgleda","Završna obloga nadstrešnice","Fasadno ostakljenje i brtvljenje spojeva"],
+    meta:"montaža aluminijske potkonstrukcije podgleda, obloge i fasadnog ostakljenja",
+    photos:[
+      {src:"assets/radovi/gradiliste-zagreb-1.webp",alt:"Zagreb – montaža aluminijske potkonstrukcije podgleda i staklene fasade"}
+    ]
+  },
+  {
+    scope:"Zagreb · Izvedeni radovi",
+    title:"Etalbond kasete i fasadna stijena",
+    desc:"Ugradnja aluminijskih Etalbond kaseta nadstrešnice i kontinuirane ostakljene fasadne stijene na objektu u Zagrebu.",
+    list:["Aluminijske Etalbond kasete","Kontinuirana ostakljena fasadna stijena","Precizno poravnanje i završni detalji"],
+    meta:"ugradnja aluminijskih Etalbond kaseta nadstrešnice i ostakljene fasadne stijene",
+    photos:[
+      {src:"assets/radovi/gradiliste-zagreb-2.webp",alt:"Zagreb – ugradnja Etalbond aluminijskih kaseta i ostakljenja"}
+    ]
+  },
+  {
+    scope:"Đurđic · Križevci · Izvedeni radovi",
+    title:"Aluminijska dvokrilna vrata",
+    desc:"Precizna ugradnja tehničkih dvokrilnih aluminijskih vrata s završnim brtvljenjem i podešavanjem okova.",
+    list:["Ugradnja dvokrilnih aluminijskih vrata","Brtvljenje spojeva oko otvora","Završno podešavanje panti i okova"],
+    meta:"ugradnja tehničkih dvokrilnih aluminijskih vrata i završno podešavanje okova",
+    photos:[
+      {src:"assets/radovi/gradiliste-krizevci.webp",alt:"Đurđic (Križevci) – ugradnja dvokrilnih aluminijskih vrata"}
+    ]
+  }
+];
+
+var stage=d.getElementById("ref-stage"),mediaBox=d.getElementById("rf-media"),mainImg=d.getElementById("rf-main-img"),
+    thumbs=d.getElementById("rf-thumbs"),dotsBox=d.getElementById("ref-dots"),cntEl=d.getElementById("ref-count"),
+    lb=d.getElementById("ref-lightbox"),lbImg=d.getElementById("lb-img"),lbCap=d.getElementById("lb-cap"),
+    lbCnt=d.getElementById("lb-cnt"),lbPrev=d.getElementById("lb-prev"),lbNext=d.getElementById("lb-next"),lbClose=d.getElementById("lb-close"),
+    pIdx=0,phIdx=0;
+
+function showPhoto(i){
+  var ps=PROJEKTI[pIdx].photos;
+  phIdx=(i+ps.length)%ps.length;
+  mainImg.src=ps[phIdx].src;
+  mainImg.alt=ps[phIdx].alt;
+  [].slice.call(thumbs.querySelectorAll(".rf-th")).forEach(function(b,k){b.classList.toggle("on",k===phIdx)});
+}
+
+function renderProject(idx){
+  pIdx=(idx+PROJEKTI.length)%PROJEKTI.length;
+  phIdx=0;
+  var p=PROJEKTI[pIdx];
+  d.getElementById("rf-scope").textContent=p.scope;
+  d.getElementById("rf-title").textContent=p.title;
+  d.getElementById("rf-desc").textContent=p.desc;
+  d.getElementById("rf-meta").textContent=p.meta;
+  var ul=d.getElementById("rf-list");ul.textContent="";
+  p.list.forEach(function(t){var li=d.createElement("li");li.textContent=t;ul.appendChild(li)});
+  cntEl.textContent=(pIdx+1)+" / "+PROJEKTI.length;
+  thumbs.textContent="";
+  var multi=p.photos.length>1;
+  thumbs.hidden=!multi;
+  mediaBox.classList.toggle("single",!multi);
+  if(multi){
+    p.photos.forEach(function(ph,k){
+      var b=d.createElement("button"),im=d.createElement("img");
+      b.type="button";b.className="rf-th"+(k===0?" on":"");
+      b.setAttribute("aria-label","Fotografija "+(k+1)+": "+ph.alt);
+      im.src=ph.src;im.alt="";im.loading="lazy";im.decoding="async";
+      b.appendChild(im);
+      b.addEventListener("click",function(){showPhoto(k)});
+      thumbs.appendChild(b);
+    });
+  }
+  showPhoto(0);
+  [].slice.call(dotsBox.querySelectorAll(".ref-dot")).forEach(function(dt,k){
+    dt.classList.toggle("on",k===pIdx);
+    dt.setAttribute("aria-selected",k===pIdx?"true":"false");
+  });
+}
+
+function renderLightbox(){
+  var ps=PROJEKTI[pIdx].photos,ph=ps[phIdx],multi=ps.length>1;
+  lbImg.src=ph.src;lbImg.alt=ph.alt;lbCap.textContent=ph.alt;
+  lbCnt.textContent=(phIdx+1)+" / "+ps.length;
+  lbPrev.hidden=!multi;lbNext.hidden=!multi;
+}
+function openLb(){
+  renderLightbox();
+  if(lb.showModal)lb.showModal();else lb.setAttribute("open","");
+}
+function closeLb(){
+  if(lb.close)lb.close();else lb.removeAttribute("open");
+}
+
+if(stage&&dotsBox){
+  PROJEKTI.forEach(function(p,k){
+    var dt=d.createElement("button");
+    dt.type="button";dt.className="ref-dot";dt.setAttribute("role","tab");
+    dt.setAttribute("aria-label","Projekt "+(k+1)+": "+p.title);
+    dt.addEventListener("click",function(){renderProject(k)});
+    dotsBox.appendChild(dt);
+  });
+  d.getElementById("ref-prev").addEventListener("click",function(){renderProject(pIdx-1)});
+  d.getElementById("ref-next").addEventListener("click",function(){renderProject(pIdx+1)});
+  d.getElementById("rf-zoom").addEventListener("click",openLb);
+  renderProject(0);
+
+  // Swipe za karusel projekata
+  var sx=0;
+  stage.addEventListener("touchstart",function(e){if(e.touches.length===1)sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener("touchend",function(e){if(!sx||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-sx;sx=0;if(Math.abs(dx)>50)renderProject(pIdx+(dx<0?1:-1))},{passive:true});
+}
+
+if(lb){
+  lbPrev.addEventListener("click",function(){showPhoto(phIdx-1);renderLightbox()});
+  lbNext.addEventListener("click",function(){showPhoto(phIdx+1);renderLightbox()});
+  lbClose.addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target===d.getElementById("lb-mid"))closeLb()});
+  d.addEventListener("keydown",function(e){
+    if(!lb.open)return;
+    if(e.key==="ArrowLeft"){e.preventDefault();showPhoto(phIdx-1);renderLightbox()}
+    else if(e.key==="ArrowRight"){e.preventDefault();showPhoto(phIdx+1);renderLightbox()}
+  });
+  var lx=0;
+  lb.addEventListener("touchstart",function(e){if(e.touches.length===1)lx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(!lx||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-lx;lx=0;if(Math.abs(dx)>45){showPhoto(phIdx+(dx<0?1:-1));renderLightbox()}},{passive:true});
+}
+
 if(!dlg)return;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".priv-open");if(!a)return;e.preventDefault();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 if(cl)cl.addEventListener("click",function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")});
