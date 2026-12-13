@@ -65,7 +65,8 @@
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Rolete, komarnici i grilje"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Kontaktne fasade (ETICS)"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Demontaže i sanacije"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vođenje montažnih radova"}}
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vođenje montažnih radova"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Radovi na visini (Industrijski alpinizam)"}}
     ]
   },
   "sameAs": [
@@ -274,6 +275,23 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
 .row.other .ck{border-style:dashed;border-width:2px}
 
 /* prednosti ventilirane fasade */
+.badge-soon{display:inline-block;margin-left:8px;padding:.22em .55em;border-radius:2px;background:#fdf3d4;color:var(--accent-ink);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.rope-box{margin-top:clamp(36px,5vw,56px);padding:clamp(26px,4vw,40px);border:2px solid var(--ink);border-top:4px solid var(--accent);border-radius:var(--radius);background:var(--dark);color:#fff;
+  background-image:linear-gradient(rgba(229,169,16,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(229,169,16,.06) 1px,transparent 1px);background-size:28px 28px}
+.rope-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px clamp(28px,5vw,64px);align-items:center}
+.rope-box .eyebrow{color:#f0bd35;margin-bottom:.5em}
+.rope-box h3{margin:0 0 .45em;font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.1;color:#fff}
+.rope-box p{margin:0 0 1em;color:rgba(255,255,255,.84);max-width:46ch}
+.rope-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 18px;padding:0}
+.rope-chips li{padding:.32em .7em;border:1px solid rgba(255,255,255,.22);border-radius:3px;background:rgba(255,255,255,.06);font-size:.86rem;font-weight:600;color:#fff}
+.rope-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+.rope-stat{padding:14px 16px;border:1px solid rgba(229,169,16,.45);border-radius:3px;background:rgba(12,14,18,.55)}
+.rope-stat dt{font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#f0bd35;margin-bottom:4px}
+.rope-stat dd{margin:0;font:800 1.08rem/1.25 var(--font-head);color:#fff}
+.rope-acts{display:flex;flex-wrap:wrap;gap:12px}
+.rope-note{margin:12px 0 0;font-size:.82rem;color:rgba(255,255,255,.68)}
+@media (max-width:900px){.rope-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.rope-meta{grid-template-columns:minmax(0,1fr)}}
 .benefits{margin-top:clamp(40px,5.5vw,64px);padding-top:clamp(32px,4.5vw,48px);border-top:2px solid var(--ink)}
 .benefits-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
 .benefits-h h3{margin:0;font-size:clamp(1.25rem,2vw,1.6rem)}
@@ -789,16 +807,14 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
           <a class="ask" href="#ponuda" data-rad="7" aria-label="Dodajte u upit: Vođenje montažnih radova"><span class="ask-t">Dodajte u upit</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </li>
 
-        <!-- PLANIRANA USLUGA (OŽUJAK 2027.) – odkomentirati kada usluga krene:
         <li class="row rv">
           <span class="ck" data-rad="9" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 18l7 8L29 5"/></svg></span>
           <div>
-            <h3>Radovi na visini s pristupom užetom</h3>
-            <p>Pranje i sanacije fasada, zamjena stakala te silikoniranje na teško dostupnim mjestima.</p>
+            <h3>Radovi na visini – Industrijski alpinizam <span class="badge-soon">Od ožujka 2027.</span></h3>
+            <p>Pranje staklenih i drugih fasada, sanacije fasada, zamjene pojedinačnih stakala, silikoniranje i brtvljenje te održavanje teško dostupnih dijelova (podgleda, nadstrešnica i atika) pristupom užetom. <a href="#radovi-na-visini" style="font-weight:700;color:var(--ink);text-decoration-color:var(--accent)">Pogledajte katalog (PDF)</a>.</p>
           </div>
-          <a class="ask" href="#ponuda" data-rad="9" aria-label="Dodajte u upit: Radovi na visini s pristupom užetom"><span class="ask-t">Dodajte u upit</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="ask" href="#ponuda" data-rad="9" aria-label="Dodajte u upit: Radovi na visini (Industrijski alpinizam)"><span class="ask-t">Dodajte u upit</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </li>
-        -->
 
         <li class="row other rv">
           <span class="ck" data-rad="8" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 18l7 8L29 5"/></svg></span>
@@ -809,6 +825,40 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
           <a class="ask" href="#ponuda" data-rad="8" aria-label="Opišite posao koji nije na popisu"><span class="ask-t">Opišite posao</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </li>
       </ul>
+    </div>
+
+    <div class="rope-box rv" id="radovi-na-visini">
+      <div class="rope-grid">
+        <div>
+          <span class="eyebrow">Nova usluga · Radovi na visini</span>
+          <h3>Industrijski alpinizam</h3>
+          <p>Pranje, sanacije i održavanje teško dostupnih fasada pristupom užetom — za hotele, poslovne zgrade, trgovačke centre i objekte s teško dostupnim pročeljima. Način rada i opseg određujemo nakon pregleda objekta.</p>
+          <ul class="rope-chips">
+            <li>Pranje staklenih i drugih fasada</li>
+            <li>Sanacije fasada</li>
+            <li>Zamjene stakala</li>
+            <li>Silikoniranje i brtvljenje</li>
+            <li>Održavanje teško dostupnih dijelova</li>
+          </ul>
+        </div>
+        <div>
+          <dl class="rope-meta">
+            <div class="rope-stat">
+              <dt>Planirani početak</dt>
+              <dd>Ožujak 2027.</dd>
+            </div>
+            <div class="rope-stat">
+              <dt>Planirana ekipa</dt>
+              <dd>4 – 6 alpinista</dd>
+            </div>
+          </dl>
+          <div class="rope-acts">
+            <a class="btn btn-primary" href="dokumenti/mm-monting-industrijski-alpinizam.pdf" target="_blank" rel="noopener" download="MM-Monting-Industrijski-alpinizam-katalog.pdf">Preuzmite katalog (PDF) <span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg></span></a>
+            <a class="btn btn-line" href="#ponuda" data-rad="9">Zatražite ponudu</a>
+          </div>
+          <p class="rope-note">Katalog sadrži detaljan opis planiranih usluga, pristupa užetom i postupka od pregleda do ponude (prikazi u katalogu su ilustrativni).</p>
+        </div>
+      </div>
     </div>
 
     <div class="benefits rv">
@@ -1031,14 +1081,12 @@ h1{font-size:clamp(2.15rem,min(4.4vw,8.2vh),3.7rem);letter-spacing:-.025em;line-
                 <textarea id="opis-7" rows="2" placeholder="Npr. organizacija ekipa, trajanje projekta, vrsta sustava"></textarea></div>
             </li>
 
-            <!-- PLANIRANA USLUGA (OŽUJAK 2027.) – odkomentirati kada usluga krene:
             <li class="opt">
-              <label class="pick" for="rad-9"><input type="checkbox" id="rad-9" name="rad" value="Radovi na visini s pristupom užetom" data-i="9"><span>Radovi na visini s pristupom užetom</span></label>
+              <label class="pick" for="rad-9"><input type="checkbox" id="rad-9" name="rad" value="Radovi na visini (Industrijski alpinizam)" data-i="9"><span>Radovi na visini – Industrijski alpinizam <small style="font-weight:600;color:var(--accent-ink)">(od ožujka 2027.)</small></span></label>
               <div class="more" id="vise-9">
                 <label for="opis-9">Detalji za ovu stavku <small>(neobavezno)</small></label>
-                <textarea id="opis-9" rows="2" placeholder="Npr. pranje ili sanacija fasade, zamjena stakala, silikoniranje"></textarea></div>
+                <textarea id="opis-9" rows="2" placeholder="Npr. pranje staklene fasade, sanacija, zamjena stakla, silikoniranje, visina objekta"></textarea></div>
             </li>
-            -->
 
             <li class="opt other">
               <label class="pick" for="rad-8"><input type="checkbox" id="rad-8" name="rad" value="Nešto drugo" data-i="8" data-drugo><span>Nešto drugo</span></label>
